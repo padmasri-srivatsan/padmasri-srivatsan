@@ -99,6 +99,42 @@ function CaseStudyPage() {
           </Section>
         )}
         <Section title="Evaluation"><List items={p.evaluation} /></Section>
+        {p.findings && (
+          <Section title="What I found">
+            <List items={p.findings.points} />
+            {p.findings.table && (
+              <div className="mt-6 overflow-x-auto rounded-xl border border-border bg-card">
+                <table className="w-full text-left text-sm">
+                  <caption className="px-4 pt-3 text-left text-muted-foreground">{p.findings.table.caption}</caption>
+                  <thead>
+                    <tr className="border-b border-border">
+                      {p.findings.table.headers.map((h, i) => (
+                        <th key={h} scope="col" className={`px-4 py-3 font-semibold ${i > 0 ? "text-right" : ""}`}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {p.findings.table.rows.map((r) => (
+                      <tr key={r[0]} className="border-b border-border last:border-0">
+                        {r.map((c, i) =>
+                          i === 0 ? <th key={i} scope="row" className="px-4 py-3 font-medium">{c}</th> : <td key={i} className="px-4 py-3 text-right tabular-nums">{c}</td>,
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            {p.findings.example && (
+              <div className="mt-6 rounded-xl border border-border bg-card p-5">
+                <p className="text-xs font-semibold uppercase tracking-widest text-primary">Example query</p>
+                <p className="mt-2 font-display text-lg">“{p.findings.example.question}”</p>
+                <p className="mt-3 text-sm text-muted-foreground">{p.findings.example.note}</p>
+              </div>
+            )}
+          </Section>
+        )}
+        {p.limitation && <Section title="Limitation"><p>{p.limitation}</p></Section>}
         <Section title="Informing a decision"><p className="text-lg">{p.decision}</p></Section>
       </div>
     </article>

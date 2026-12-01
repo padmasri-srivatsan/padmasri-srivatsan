@@ -8,19 +8,20 @@ export function FeaturedCard({ p, index }: { p: CaseStudy; index: number }) {
       className="animate-rise group relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md sm:p-7"
       style={{ animationDelay: `${index * 80}ms` }}
     >
-      <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{p.title}</p>
-      <h3 className="mt-3 font-display text-2xl font-semibold leading-snug tracking-tight">{p.question}</h3>
-      <p className="mt-3 leading-relaxed text-muted-foreground">{p.summary}</p>
-      <div className="mt-6 rounded-xl bg-accent px-4 py-3">
+      <h3 className="font-display text-2xl font-semibold leading-snug tracking-tight">{p.question}</h3>
+      <p className="mt-2 text-xs font-semibold uppercase tracking-widest text-primary">{p.title}</p>
+      <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{p.summary}</p>
+      <div className="mt-5 rounded-xl bg-accent px-4 py-3">
+        <p className="text-xs font-semibold uppercase tracking-widest text-accent-foreground/80">{p.metric.kind}</p>
         <p className="font-display text-3xl font-semibold text-accent-foreground">{p.metric.value}</p>
         <p className="text-sm text-accent-foreground/90">{p.metric.label}</p>
       </div>
       <Link
         to="/projects/$slug"
         params={{ slug: p.slug }}
-        className="mt-6 inline-flex items-center gap-1.5 self-start font-semibold text-primary after:absolute after:inset-0 after:rounded-2xl"
+        className="mt-6 inline-flex items-center gap-1.5 self-start font-semibold text-primary after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-hidden focus-visible:after:ring-3 focus-visible:after:ring-ring"
       >
-        Read the case study <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+        Read case study<span className="sr-only">: {p.title}</span> <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
       </Link>
     </article>
   );

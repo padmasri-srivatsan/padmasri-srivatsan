@@ -7,7 +7,9 @@ export const Route = createFileRoute("/about")({
   head: () => seo("About — Padmasri Srivatsan", "How my background in people analytics shapes my approach to data science."),
   component: () => (
     <div className="mx-auto max-w-6xl px-5 py-16">
-      <PageHeading eyebrow="About" title="I start with the decision" />
+      <PageHeading eyebrow="About" title="I start with the decision">
+        How working with leaders shapes the way I frame problems and communicate findings.
+      </PageHeading>
       <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed">
         {about.map((p) => <p key={p}>{p}</p>)}
       </div>

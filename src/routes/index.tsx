@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Download } from "lucide-react";
-import { profile, about } from "@/content/site";
+import { profile, peopleAnalytics } from "@/content/site";
 import { SocialLinks, seo } from "@/components/site/Layout";
 import { AdditionalGrid, FeaturedGrid } from "@/components/site/Projects";
 import { ContactCards } from "@/components/site/Contact";
@@ -13,12 +13,12 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <section className="mx-auto max-w-6xl px-5 pb-16 pt-16 sm:pt-24">
+      <section className="mx-auto max-w-6xl px-5 pb-8 pt-10 sm:pb-10 sm:pt-14">
         <div className="animate-rise max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">{profile.title}</p>
-          <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-7xl">{profile.name}</h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">{profile.intro}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <h1 className="mt-3 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{profile.name}</h1>
+          <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:text-xl">{profile.intro}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link to="/projects" className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
               Explore Projects <ArrowRight className="size-4" aria-hidden />
             </Link>
@@ -28,14 +28,14 @@ function Index() {
               </a>
             )}
           </div>
-          <SocialLinks className="-ml-2 mt-6" />
+          <SocialLinks className="-ml-2 mt-4" />
         </div>
       </section>
 
-      <section aria-labelledby="featured" className="mx-auto max-w-6xl px-5 py-12">
+      <section aria-labelledby="featured" className="mx-auto max-w-6xl px-5 pb-12 pt-4">
         <h2 id="featured" className="font-display text-3xl font-semibold tracking-tight">Featured projects</h2>
         <p className="mt-2 text-muted-foreground">Each one starts with a question and ends with what the answer could change.</p>
-        <div className="mt-8"><FeaturedGrid /></div>
+        <div className="mt-6"><FeaturedGrid /></div>
       </section>
 
       <section aria-labelledby="more" className="mx-auto max-w-6xl px-5 py-12">
@@ -45,11 +45,11 @@ function Index() {
 
       <section aria-labelledby="about-h" className="mx-auto max-w-6xl px-5 py-12">
         <div className="rounded-2xl bg-navy p-8 text-navy-foreground sm:p-12">
-          <h2 id="about-h" className="font-display text-3xl font-semibold">From people analytics to machine learning</h2>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed opacity-90">{about[1]}</p>
+          <h2 id="about-h" className="font-display text-3xl font-semibold">{peopleAnalytics.heading}</h2>
+          <p className="mt-4 max-w-3xl text-lg leading-relaxed opacity-90">{peopleAnalytics.body}</p>
           <div className="mt-6 flex flex-wrap gap-5 font-semibold">
             <Link to="/about" className="underline-offset-4 hover:underline">More about me →</Link>
-            <Link to="/experience" className="underline-offset-4 hover:underline">See my experience →</Link>
+            <Link to="/experience" className="underline-offset-4 hover:underline">See details on the Experience page →</Link>
           </div>
         </div>
       </section>

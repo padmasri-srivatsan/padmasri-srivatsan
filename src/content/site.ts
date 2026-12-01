@@ -4,7 +4,7 @@ export const profile = {
   name: "Padmasri Srivatsan",
   title: "Data Scientist | Machine Learning & People Analytics",
   intro:
-    "I use data to answer practical questions about who to target in an ad campaign, how to plan appointment capacity, and what’s driving workforce turnover. My background in people analytics shapes how I approach machine learning: I start with the decision someone needs to make, then work out what the data can tell us.",
+    "I’m a data scientist with a background in people analytics. I frame business questions, build and evaluate machine learning models, and explain the results so teams can decide what to do next.",
   email: "padmasrisrivatsan@gmail.com",
   github: "https://github.com/padmasri-srivatsan",
   linkedin: "https://www.linkedin.com/in/padmasri-srivatsan",
@@ -16,7 +16,7 @@ export type CaseStudy = {
   title: string;
   question: string;
   summary: string;
-  metric: { value: string; label: string };
+  metric: { kind: "Result" | "Scale"; value: string; label: string };
   github: string;
   demoUrl?: string; // add only when a working link exists
   image?: { src: string; alt: string; caption: string }; // authentic screenshot/chart
@@ -27,6 +27,13 @@ export type CaseStudy = {
   evaluation: string[];
   decision: string;
   diagram?: string[];
+  // "What I found": only results documented in the linked repository
+  findings?: {
+    points: string[];
+    table?: { caption: string; headers: string[]; rows: string[][] };
+    example?: { question: string; note: string };
+  };
+  limitation?: string;
 };
 
 export const featured: CaseStudy[] = [
@@ -35,8 +42,8 @@ export const featured: CaseStudy[] = [
     title: "Advertising Incrementality & Uplift Modeling",
     question: "Who is more likely to respond because they saw an ad?",
     summary:
-      "I used DuckDB and LightGBM to analyze 2 million randomized ad records, then benchmarked uplift, propensity, and random targeting at 20% audience reach.",
-    metric: { value: "2M", label: "randomized ad records analyzed" },
+      "I analyzed 2 million randomized ad records with DuckDB and LightGBM, then compared uplift, propensity, and random targeting at the same 20% audience reach.",
+    metric: { kind: "Scale", value: "2M", label: "randomized ad records analyzed" },
     github: "https://github.com/padmasri-srivatsan/ad-incrementality-uplift-modeling",
     tags: ["Uplift modeling", "LightGBM", "DuckDB"],
     problem:
@@ -54,15 +61,29 @@ export const featured: CaseStudy[] = [
       "Judged each strategy by the incremental response it captures within that reach, not by raw conversion accuracy.",
     ],
     decision:
-      "If a team can only reach a fifth of its audience, this comparison shows which targeting rule to use. It helps a marketer explain why the people most likely to buy aren’t always the people worth paying to reach.",
+      "With a 20% reach cap, the holdout didn’t give enough evidence to replace propensity targeting with uplift targeting. My recommendation was to keep the propensity policy and, if the choice matters, run a prospective pilot at equal reach with a randomized no-ad holdout.",
+    findings: {
+      points: [
+        "Ads had a measurable effect: conversion was 0.304% for users assigned ads versus 0.197% in control, a +0.107 percentage point difference (95% CI +0.084 to +0.130).",
+        "Both models clearly beat random targeting. Uplift beat random by 7.32 incremental conversions per 10,000 users (paired 95% CI +4.42 to +9.96).",
+        "Uplift did not beat propensity: the difference was −0.95 (paired 95% CI −3.08 to +1.42), so the two can’t be separated on this holdout.",
+      ],
+      table: {
+        caption: "Estimated incremental conversions per 10,000 eligible users at 20% reach, on 398,713 held-out records",
+        headers: ["Targeting policy", "Incremental conversions"],
+        rows: [["Conversion propensity", "10.43"], ["Uplift", "9.48"], ["Random selection", "2.17"]],
+      },
+    },
+    limitation:
+      "Campaign identifiers and assignment probabilities weren’t available, so uncertainty is estimated per row rather than per campaign, and the results may not carry over across advertisers or time periods.",
   },
   {
     slug: "appointment-noshow-forecasting",
     title: "Appointment No-Show Prediction & Demand Forecasting",
     question: "How can a clinic anticipate missed appointments and plan capacity?",
     summary:
-      "I analyzed 109,593 appointment records. My no-show classifier reached 0.782 ROC-AUC, and I separately compared demand forecasts using rolling validation.",
-    metric: { value: "0.782", label: "ROC-AUC for no-show prediction" },
+      "I built a no-show classifier on 109,593 appointment records and, as a separate task, compared daily demand forecasts using rolling validation.",
+    metric: { kind: "Result", value: "0.782", label: "ROC-AUC for no-show prediction" },
     github:
       "https://github.com/padmasri-srivatsan/medical_appointment_noshow_prediction_and_demand_forecasting",
     tags: ["Classification", "Forecasting", "Rolling validation"],
@@ -77,24 +98,34 @@ export const featured: CaseStudy[] = [
     ],
     evaluation: [
       "The no-show classifier achieved 0.782 ROC-AUC, measuring how well it ranks likely no-shows above likely attendees.",
-      "Compared demand forecasts using rolling validation, so each forecast is tested only on dates after the data it learned from, as it would be used in practice.",
+      "Forecasting was evaluated separately. I compared 14 forecasting candidates using rolling validation, so each forecast is tested only on dates after the data it learned from, as it would be used in practice.",
     ],
     decision:
       "The classifier helps staff decide who to remind or where careful overbooking makes sense. The forecast helps managers decide how much capacity and staffing to plan. Together they support both day-to-day and longer-range scheduling.",
+    findings: {
+      points: [
+        "No-show classification: 0.782 ROC-AUC on a 20% held-out set, with 70.1% accuracy and 0.637 no-show F1. About 31.8% of appointments in the data were no-shows.",
+        "Demand forecasting: the original forecaster reached test R² 0.650, but it relied on same-day weather and its percentage error (MAPE) was very high, partly because small-demand days inflate percentage errors.",
+        "When I removed same-day weather and reran the comparison with rolling validation, no candidate met both the R² and error goals, so I reported the forecast as exploratory rather than ready to use.",
+      ],
+    },
+    limitation:
+      "The classifier was tested on a random split, not on future dates or separate patients, and no reduction in no-shows or staffing savings has been measured.",
   },
   {
     slug: "financial-news-sentiment",
     title: "Financial News Sentiment Classification",
     question: "Can a model distinguish sentiment in financial news?",
     summary:
-      "I fine-tuned BERT and built a Streamlit app for interactive predictions. The model reached 86.35% accuracy and 0.830 macro F1 on 2,388 validation examples.",
-    metric: { value: "86.35%", label: "accuracy on 2,388 validation examples" },
+      "I compared a simple RNN, an LSTM, and fine-tuned BERT, then built a Streamlit app for interactive predictions with the best model.",
+    metric: { kind: "Result", value: "86.35%", label: "accuracy on 2,388 validation examples" },
     github: "https://github.com/padmasri-srivatsan/financialn_news_sentiment_prediction",
     tags: ["NLP", "BERT", "Streamlit"],
     problem:
       "Financial news language is subtle: a headline can sound neutral yet carry a clear signal. I wanted to see whether a fine-tuned language model could reliably tell positive, negative, and neutral sentiment apart.",
     data: "Labeled financial news text, with 2,388 examples held out for validation.",
     approach: [
+      "Trained a simple RNN and an LSTM as baselines.",
       "Fine-tuned a pretrained BERT model for sentiment classification.",
       "Built a Streamlit app where anyone can enter text and see the model’s prediction.",
     ],
@@ -104,28 +135,41 @@ export const featured: CaseStudy[] = [
     ],
     decision:
       "A classifier like this could help an analyst triage a large volume of news, surfacing negative or positive coverage for a closer human read rather than replacing judgment.",
+    findings: {
+      points: [
+        "BERT was selected on internal development macro F1 before final validation, then clearly outperformed both baselines on the 2,388 validation examples.",
+      ],
+      table: {
+        caption: "Results on the 2,388-example official validation set",
+        headers: ["Model", "Accuracy", "Macro F1"],
+        rows: [["Simple RNN", "76.26%", "0.673"], ["LSTM", "77.05%", "0.682"], ["BERT", "86.35%", "0.830"]],
+      },
+    },
+    limitation:
+      "The data is financial tweets, so performance on longer articles needs separate testing. Model probabilities aren’t calibrated, and sentiment doesn’t predict stock-price direction.",
   },
   {
     slug: "multi-hop-rag",
     title: "Multi-Hop RAG Research Assistant",
     question: "Can a research assistant connect evidence across papers and cite its sources?",
     summary:
-      "I combined Chroma retrieval with BM25 and reranking, and verified retrieval across 483 passages from six papers.",
-    metric: { value: "483", label: "passages from six papers verified" },
+      "I combined Chroma retrieval with BM25 keyword search and reranking, and ran the full retrieval pipeline over 483 passages across six papers.",
+    metric: { kind: "Scale", value: "483", label: "passages across six papers" },
     github: "https://github.com/padmasri-srivatsan/multi_hop_rag",
     tags: ["RAG", "Retrieval", "Reranking"],
     problem:
       "Some research questions can’t be answered from a single passage. The answer depends on linking evidence from more than one paper, and a useful assistant has to show where each piece came from.",
-    data: "483 passages drawn from six research papers.",
+    data: "483 passages across six research papers, parsed from the original PDFs.",
     approach: [
       "Used Chroma for semantic (meaning-based) retrieval.",
       "Combined it with BM25 keyword search, so exact terms aren’t missed.",
       "Reranked the combined candidates to keep the most relevant passages.",
-      "Generated answers grounded in the retrieved passages, with citations back to the sources.",
+      "Broke questions into sub-questions, so evidence from one search can guide the next.",
+      "Designed answers to be grounded in the retrieved passages, with citations back to the sources.",
     ],
     evaluation: [
-      "Verified retrieval across all 483 passages from the six papers.",
-      "Checked that answers are traceable to cited passages.",
+      "Confirmed that PDF parsing, embeddings, Chroma retrieval, BM25, and reranking ran end to end on the 483 passages across six papers.",
+      "Set up evaluation against human-verified gold questions, with per-hop retrieval recall and answer faithfulness checks.",
     ],
     decision:
       "Citations let a reader check every claim. That matters when someone will act on a summary, because they can verify it rather than trust it.",
@@ -136,6 +180,17 @@ export const featured: CaseStudy[] = [
       "Evidence from multiple papers",
       "Answer with citations",
     ],
+    findings: {
+      points: [
+        "The retrieval pipeline ran successfully on the full six-paper corpus, from PDF parsing through reranking.",
+      ],
+      example: {
+        question: "How does Self-RAG change retrieval and generation compared with the original RAG approach?",
+        note: "This is a real example question from the project. A recorded answer with citations isn’t published yet, so I’m not showing one here.",
+      },
+    },
+    limitation:
+      "Answer generation needs a local language model, and evaluation waits on a reviewed set of gold questions, so answer quality hasn’t been measured yet.",
   },
 ];
 
@@ -165,9 +220,15 @@ export const additional = [
   },
 ];
 
+export const peopleAnalytics = {
+  heading: "From people analytics to machine learning",
+  body: "At Ameex Technologies, I used workforce data on attrition and headcount to inform retention programs and workforce planning with department heads. I also integrated AI tools into HR workflows, which reduced manual documentation effort by 20%.",
+};
+
 export const about = [
   "Before I moved into data science, I spent several years in HR, first in recruitment and then in HR business partnering and operations. In that work I analyzed attrition and headcount, built workforce reports, and presented findings to leaders who had real decisions to make about retention, structure, and hiring.",
   "That experience taught me that analysis only matters if it helps someone act. Today I bring the same habit to machine learning: I start by clarifying the decision, choose an evaluation that reflects how the model will be used, and explain the results in plain language for the people who need them.",
+  "Working with stakeholders also shapes how I communicate. I lead with the answer and what it means for the decision, show the evidence behind it, and say clearly what the analysis can’t yet tell us.",
 ];
 
 export const experience = [

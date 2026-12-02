@@ -17,7 +17,9 @@ function Index() {
         <div className="animate-rise max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">{profile.title}</p>
           <h1 className="mt-3 font-display text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">{profile.name}</h1>
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground sm:text-xl">{profile.intro}</p>
+           <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted-foreground sm:text-xl">
+             {profile.intro.split("\n\n").map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+           </div>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link to="/projects" className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
               Explore Projects <ArrowRight className="size-4" aria-hidden />

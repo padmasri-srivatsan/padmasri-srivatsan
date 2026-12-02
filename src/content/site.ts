@@ -1,10 +1,13 @@
 // Edit this file to update site copy, links, images and the résumé.
 // resumeUrl: put the PDF in /public (e.g. /resume.pdf) and set the path; null hides the button.
+import portfolioLogo from "@/assets/portfolio-logo-complete.png.asset.json";
+
 export const profile = {
   name: "Padmasri Srivatsan",
+  logo: { src: portfolioLogo.url, alt: "PS portfolio logo" },
   title: "Data Scientist | Machine Learning & People Analytics",
   intro:
-    "I’m a data scientist with a background in people analytics. I frame business questions, build and evaluate machine learning models, and explain the results so teams can decide what to do next.",
+    "A model can be right on average and still get the cases you care about wrong. That’s the part of data science I like digging into.\n\nI start with the decision someone needs to make and work backward to a question I can test. When I build a model, I look at where it gets things wrong and whether those mistakes would change what we do next. My years in People analytics taught me to ask who gets lost in the average. I bring that instinct to the models I build, and I explain what I find in plain English so people know when they can rely on the results.",
   email: "padmasrisrivatsan@gmail.com",
   github: "https://github.com/padmasri-srivatsan",
   linkedin: "https://www.linkedin.com/in/padmasri-srivatsan",

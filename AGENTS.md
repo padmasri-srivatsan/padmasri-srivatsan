@@ -32,3 +32,4 @@ use the editor.
 ## Portfolio content
 - All site copy, links, metrics, images and résumé path live in src/content/site.ts; why: owner must update content in one place.
 - Résumé button and live-demo links render only when resumeUrl / demoUrl are set; why: show only working, provided links.
+- Keep the header logo in the shared site layout and derive the browser icon from the same artwork; why: every portfolio page shares one identity.

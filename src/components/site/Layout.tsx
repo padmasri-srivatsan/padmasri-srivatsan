@@ -29,8 +29,9 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3">
-        <Link to="/" className="font-display text-lg font-semibold tracking-tight">
-          Padmasri Srivatsan
+        <Link to="/" className="inline-flex min-w-0 items-center gap-3 font-display text-lg font-semibold">
+          <img src={profile.logo.src} alt={profile.logo.alt} className="size-10 shrink-0 object-contain" width={40} height={40} />
+          <span>{profile.name}</span>
         </Link>
         <nav aria-label="Main" className="-mx-2 flex flex-wrap gap-1">
           {nav.map((n) => (

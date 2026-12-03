@@ -1,5 +1,5 @@
 // Edit this file to update site copy, links, images and the résumé.
-// resumeUrl: put the PDF in /public (e.g. /resume.pdf) and set the path; null hides the button.
+// Store the résumé PDF in public/resources. Set resumeUrl to null to hide the download links.
 import portfolioLogo from "@/assets/portfolio-logo-complete.png.asset.json";
 
 export const profile = {
@@ -11,7 +11,7 @@ export const profile = {
   email: "padmasrisrivatsan@gmail.com",
   github: "https://github.com/padmasri-srivatsan",
   linkedin: "https://www.linkedin.com/in/padmasri-srivatsan",
-  resumeUrl: null as string | null,
+  resumeUrl: "/resources/Padmasri_Srivatsan_Data_Scientist_Resume.pdf" as string | null,
 };
 
 export type CaseStudy = {

@@ -2,14 +2,14 @@
 // Store the résumé PDF in public/resources. Set resumeUrl to null to hide the download links.
 export const profile = {
   name: "Padmasri Srivatsan",
-  logo: { src: "/favicon.png", alt: "PS portfolio logo" },
+  logo: { src: `${import.meta.env.BASE_URL}favicon.png`, alt: "PS portfolio logo" },
   title: "Data Scientist | Machine Learning & People Analytics",
   intro:
     "A model can be right on average and still get the cases you care about wrong. That’s the part of data science I like digging into.\n\nI start with the decision someone needs to make and work backward to a question I can test. When I build a model, I look at where it gets things wrong and whether those mistakes would change what we do next. My years in People analytics taught me to ask who gets lost in the average. I bring that instinct to the models I build, and I explain what I find in plain English so people know when they can rely on the results.",
   email: "padmasrisrivatsan@gmail.com",
   github: "https://github.com/padmasri-srivatsan",
   linkedin: "https://www.linkedin.com/in/padmasri-srivatsan",
-  resumeUrl: "/resources/Padmasri_Srivatsan_Data_Scientist_Resume.pdf" as string | null,
+  resumeUrl: `${import.meta.env.BASE_URL}resources/Padmasri_Srivatsan_Data_Scientist_Resume.pdf` as string | null,
 };
 
 export type CaseStudy = {
